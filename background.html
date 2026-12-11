@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Education, academic appointments, teaching, and research experience of Zobaer Islam, PhD." name="description"/>
+<meta content="Education, academic appointments, and research experience of Zobaer Islam, PhD." name="description"/>
 <meta content="#f7f9fc" name="theme-color"/>
 <title>Zobaer Islam, PhD | Background</title>
 <style>
@@ -484,6 +484,10 @@
     #zobaer-site #research .research-intro-title h1{max-width:none;margin:0}
     @media(max-width:760px){#zobaer-site .page-view:not(#home) .page-title{font-size:2rem}}
     @media(max-width:520px){#zobaer-site a.brand{font-size:1.2rem}#zobaer-site .page-view:not(#home) .page-title{font-size:1.85rem}}
+
+    /* Keep expanded navigation usable across laptop and mobile widths. */
+    @media(min-width:1251px){#zobaer-site .site-nav{gap:clamp(11px,1.2vw,19px)}#zobaer-site .header-inner{gap:18px}}
+    @media(max-width:1250px){#zobaer-site .header-inner{flex-wrap:wrap;padding-block:18px;min-height:78px}#zobaer-site .has-js .menu-toggle{display:inline-flex;gap:10px;font-size:.8rem}#zobaer-site .site-nav{width:100%;flex-wrap:wrap;gap:15px 24px;padding-top:12px}#zobaer-site .has-js .site-nav{display:none}#zobaer-site .has-js .site-nav.is-open{display:flex}}
 </style>
 <link href="https://zobaerislam.com/background.html" rel="canonical"/></head>
 <body>
@@ -494,7 +498,7 @@
 <a aria-label="Zobaer Islam, PhD, Home" class="brand" href="index.html">Zobaer Islam<span>, PhD</span></a>
 <button aria-controls="primary-nav" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button>
 <nav aria-label="Main navigation" class="site-nav" id="primary-nav">
-<a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a aria-current="page" href="background.html">Background</a><a href="scholarly-service.html">Scholarly Service</a><a href="updates.html">Updates</a><a class="nav-cv" href="cv.html">CV</a><a href="contact.html">Contact</a>
+<a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a aria-current="page" href="background.html">Background</a><a href="presentations.html">Presentations</a><a href="teaching.html">Teaching</a><a href="scholarly-service.html">Scholarly Service</a><a href="updates.html">Updates</a><a class="nav-cv" href="cv.html">CV</a><a href="contact.html">Contact</a>
 </nav>
 </div></header>
 <main id="main-content">
@@ -505,9 +509,9 @@
 <section aria-labelledby="background-title" class="page-view section" data-view="background" id="background">
 <div class="wrap faculty-content">
 <div class="section-heading">
-<div><p class="eyebrow">Academic background</p><h1 class="page-title" id="background-title">Education, experience &amp; teaching.</h1></div>
+<div><p class="eyebrow">Academic background</p><h1 class="page-title" id="background-title">Education &amp; experience.</h1></div>
 </div>
-<nav aria-label="Background sections" class="view-subnav"><a href="#education-title">Education</a><a href="#appointments-title">Appointments</a><a href="#teaching-title">Teaching</a><a href="#talks-title">Talks</a><a href="#awards">Awards</a></nav><div class="faculty-columns">
+<nav aria-label="Background sections" class="view-subnav"><a href="#education-title">Education</a><a href="#appointments-title">Appointments</a><a href="#awards">Awards</a></nav><div class="faculty-columns">
 <section aria-labelledby="education-title" class="faculty-block">
 <h3 id="education-title">Education</h3>
 <ol class="timeline">
@@ -534,28 +538,8 @@
 <figure class="site-photo"><img alt="Zobaer Islam in graduation regalia" loading="lazy" src="assets/2976f3fa7e737fbb6897.webp"/><figcaption>Bangladesh University of Engineering and Technology · Graduation</figcaption></figure>
 </div>
 </section>
-<section aria-labelledby="teaching-title" class="faculty-block">
-<p class="eyebrow">Teaching &amp; mentoring</p><h3 id="teaching-title">Hands-on learning in electrical engineering</h3>
-<div class="teaching-layout"><ol class="timeline">
-<li><span class="time">Jan 2020–Dec 2023</span><div><h4>Graduate Teaching Assistant · ECEN 3714: Network Analysis</h4><p>School of Electrical and Computer Engineering · Oklahoma State University</p><p>Led laboratory instruction for up to 60 undergraduate students across three sections, with approximately 10 instructional hours per week. Taught circuit design, simulation, and testing using MATLAB, OrCAD PSpice, RLC circuits, and operational-amplifier active filters.</p></div></li>
-<li><span class="time">2022–2023</span><div><h4>Undergraduate research mentoring</h4><p>Electrical Engineering · Oklahoma State University</p><p>Mentored two undergraduate researchers on non-contact respiration monitoring using light-wave sensing. Their contributions led to peer-reviewed journal and conference publications.</p></div></li>
-</ol>
-<figure class="site-photo teaching-photo"><img alt="Students working at electrical engineering laboratory benches" loading="lazy" src="assets/297aa348ea8b511f71ee.webp"/><figcaption>Hands-on electrical engineering laboratory instruction</figcaption></figure>
-</div>
-</section>
-<section aria-labelledby="talks-title" class="faculty-block">
-<p class="eyebrow">Talks &amp; presentations</p><h3 id="talks-title">Research talks &amp; conference presentations</h3>
-<h4>Research talks</h4>
-<ol class="timeline">
-<li><time datetime="2026-08-18">Aug 18, 2026</time><div><h4>Test–Retest Repeatability of Quantitative PSMA-PET Parameters: Toward Clinically Translatable Imaging Biomarkers</h4><p>Radiology AI Initiative meeting · UT Southwestern Medical Center · Virtual</p></div></li>
-</ol>
-<h4>Conference presentations</h4>
-<ol class="timeline">
-<li><div class="talk-date"><time datetime="2026-12-02">Dec 2, 2026</time></div><div><h4>Comparison of Contemporary Progression Criteria for PSMA-PET in Metastatic Castration-Resistant Prostate Cancer: A Simulation Study of PCWG4, RECIP 1.0, and PPP</h4><p>Radiological Society of North America (RSNA) Annual Meeting · Oral presentation</p></div></li>
-<li><time datetime="2024-05-27">May 27, 2024</time><div><h4>Evolutionary Optimization of 1D-CNN for Non-contact Respiration Pattern Classification</h4><p>NAFIPS 2024 · Conference paper presentation · South Padre Island, Texas</p><p><a href="https://arxiv.org/abs/2312.13035" rel="noopener" target="_blank">Read preprint ↗</a></p></div></li>
-<li><time datetime="2024-04-10">Apr 10, 2024</time><div><h4>Respiratory Anomaly Detection using Infrared Light-wave Signals</h4><p>Wireless Telecommunications Symposium (WTS 2024) · Poster presentation · Oakland, California</p></div></li>
-</ol>
-</section>
+
+
 <section aria-labelledby="industry-title" class="faculty-block">
 <p class="eyebrow">Industry experience</p><h3 id="industry-title">Software, systems &amp; telecommunications</h3>
 <ol class="timeline">
