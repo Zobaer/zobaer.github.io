@@ -229,9 +229,35 @@ canvas.ba{width:100%;height:230px;border:1px solid var(--line);border-radius:6px
 .rtxt{font-size:13px;line-height:1.4}
 .tag{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.3px;background:var(--chip);border-radius:999px;padding:1px 7px;white-space:nowrap}
 .bgopt{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+
+/* Compact site navigation, independent of the viewer controls. */
+.demo-site-nav{flex:none;background:#fff;border-bottom:1px solid #d3dfeb;color:#101820;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+.demo-nav-inner{width:min(1340px,calc(100% - 80px));margin:0 auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.demo-brand{font-size:1.1rem;font-weight:650;letter-spacing:-.035em;white-space:nowrap;text-decoration:none;color:#101820}
+.demo-brand span{color:#4c5b69;font-size:.82rem;font-weight:400;letter-spacing:0;margin-left:5px}
+.demo-nav-links{display:flex;align-items:center;gap:clamp(11px,1.1vw,18px)}
+.demo-nav-links a{color:#101820;text-decoration:none;font-size:1rem;white-space:nowrap}
+.demo-nav-links a:hover,.demo-nav-links a[aria-current="page"]{text-decoration:underline;text-underline-offset:7px}
+.demo-nav-links a[aria-current="page"]{font-weight:650;text-decoration-thickness:2px}
+.demo-nav-links .demo-nav-cv{border:1px solid #c8d6e4;border-radius:30px;padding:8px 18px}
+.demo-menu-toggle{display:none;min-height:40px;border:1px solid #c8d6e4;border-radius:24px;padding:7px 15px;background:#fff;color:#101820}
+.demo-site-nav a:focus-visible,.demo-site-nav button:focus-visible{outline:3px solid #004c97;outline-offset:4px}
+@media(max-width:1380px){.demo-nav-inner{width:calc(100% - 56px);flex-wrap:wrap;padding:9px 0;min-height:58px}.demo-menu-toggle{display:inline-flex;gap:10px;align-items:center}.demo-nav-links{width:100%;flex-wrap:wrap;gap:15px 24px;padding:8px 0}.demo-site-nav.js-ready .demo-nav-links{display:none}.demo-site-nav.js-ready .demo-nav-links.is-open{display:flex}}
+@media(max-width:760px){.demo-nav-inner{width:calc(100% - 40px)}.demo-brand{font-size:1rem}.demo-nav-links .demo-nav-cv{padding:4px 12px}}
 </style>
 </head>
 <body>
+<div class="demo-site-nav" id="demo-site-nav">
+  <div class="demo-nav-inner">
+    <a class="demo-brand" href="../index.html" aria-label="Zobaer Islam, PhD, Home">Zobaer Islam<span>, PhD</span></a>
+    <button class="demo-menu-toggle" type="button" aria-controls="demo-nav-links" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+    <nav class="demo-nav-links" id="demo-nav-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../research.html">Research</a><a href="./" aria-current="page">Demo</a><a href="../publications.html">Publications</a><a href="../presentations.html">Presentations</a><a href="../teaching.html">Teaching</a><a href="../background.html">Background</a><a href="../scholarly-service.html">Scholarly Service</a><a href="../updates.html">Updates</a><a class="demo-nav-cv" href="../cv.html">CV</a><a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</div>
+<script>(function(){var root=document.getElementById('demo-site-nav'),button=root.querySelector('.demo-menu-toggle'),nav=document.getElementById('demo-nav-links');root.classList.add('js-ready');function setMenu(open){button.setAttribute('aria-expanded',String(open));button.innerHTML=open?'Close <span aria-hidden="true">−</span>':'Menu <span aria-hidden="true">+</span>';nav.classList.toggle('is-open',open)}button.addEventListener('click',function(){setMenu(button.getAttribute('aria-expanded')!=='true')});root.addEventListener('keydown',function(e){if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setMenu(false);button.focus()}})})();</script>
+
 <div id="loading">Loading viewer...</div>
 <header>
   <h1 id="ttl">AI-guided PSMA-PET Segmentation Demo</h1>
