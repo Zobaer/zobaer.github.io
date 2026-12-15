@@ -231,7 +231,7 @@ canvas.ba{width:100%;height:230px;border:1px solid var(--line);border-radius:6px
 .bgopt{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
 
 /* Compact site navigation, independent of the viewer controls. */
-.demo-site-nav{flex:none;background:#f7f9fc;border-bottom:1px solid #d6e0eb;color:#142b40;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.demo-site-nav{flex:none;background:#f7f9fc;border-bottom:1px solid #d6e0eb;color:#142b40;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding-right:var(--site-scrollbar-offset,0px)}
 .demo-nav-inner{width:min(1340px,calc(100% - 80px));margin:0 auto;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .demo-brand{font-size:1.4rem;font-weight:650;letter-spacing:-.035em;white-space:nowrap;text-decoration:none;color:#142b40}
 .demo-brand span{color:#24374a;font-size:.95rem;font-weight:400;letter-spacing:0;margin-left:5px}
@@ -258,7 +258,7 @@ canvas.ba{width:100%;height:230px;border:1px solid var(--line);border-radius:6px
     </nav>
   </div>
 </div>
-<script>(function(){var root=document.getElementById('demo-site-nav'),button=root.querySelector('.demo-menu-toggle'),nav=document.getElementById('demo-nav-links');root.classList.add('js-ready');function setMenu(open){button.setAttribute('aria-expanded',String(open));button.innerHTML=open?'Close <span aria-hidden="true">−</span>':'Menu <span aria-hidden="true">+</span>';nav.classList.toggle('is-open',open);requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})}button.addEventListener('click',function(){setMenu(button.getAttribute('aria-expanded')!=='true')});root.addEventListener('keydown',function(e){if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setMenu(false);button.focus()}})})();</script>
+<script>(function(){var root=document.getElementById('demo-site-nav'),button=root.querySelector('.demo-menu-toggle'),nav=document.getElementById('demo-nav-links');root.classList.add('js-ready');function alignHeader(){var probe=document.createElement('div');probe.style.cssText='position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll;visibility:hidden';document.body.appendChild(probe);var scrollbar=probe.offsetWidth-probe.clientWidth;probe.remove();var present=window.innerWidth-document.documentElement.clientWidth;root.style.setProperty('--site-scrollbar-offset',Math.max(0,scrollbar-present)+'px')}alignHeader();window.addEventListener('resize',alignHeader);window.addEventListener('load',alignHeader);if(window.ResizeObserver)new ResizeObserver(alignHeader).observe(document.documentElement);function setMenu(open){button.setAttribute('aria-expanded',String(open));button.innerHTML=open?'Close <span aria-hidden="true">−</span>':'Menu <span aria-hidden="true">+</span>';nav.classList.toggle('is-open',open);requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})}button.addEventListener('click',function(){setMenu(button.getAttribute('aria-expanded')!=='true')});root.addEventListener('keydown',function(e){if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setMenu(false);button.focus()}})})();</script>
 
 <div id="loading">Loading viewer...</div>
 <header>
