@@ -524,7 +524,7 @@
     #zobaer-site #research .validation-grid div:nth-child(2){background:#f2eff9;border-color:#d8cfea}
     #zobaer-site #research .validation-grid strong{display:block;color:#004a91;font-size:1.1rem;line-height:1.3;margin-bottom:10px}
     #zobaer-site #research .validation-grid p{font-size:1rem;line-height:1.5;color:#111;margin:0}
-    /* Coin turn: one slow turn the first time a circle is seen, then only on click. The script near the end of the page sets the angle; the back has the same text in a deeper shade. */
+    /* Coin turn: a slow half turn the first time a circle is seen, then only on click. The script near the end of the page sets the angle; the back has the same text in a deeper shade. */
     #zobaer-site #research .validation-grid .coin-back{background:#cfe3f5;border-color:#a5c6e3}
     #zobaer-site #research .validation-grid .coin-back:nth-child(2){background:#dfd6f0;border-color:#c4b6e0}
     #zobaer-site #research .validation-bridge{grid-column:1/-1;font-size:1.04rem;line-height:1.65;color:#111;margin:0}
@@ -734,13 +734,13 @@
 })();</script><img src="https://mapmyvisitors.com/map.png?d=N-Klt2g4LmE7zo00Mf31n_vneCyA0GXtL2T-h0-Tt98&amp;cl=ffffff" alt="" aria-hidden="true" width="1" height="1" style="position:absolute;left:-9999px;width:1px;height:1px"/><script>
 (function(){
  var coins=document.querySelectorAll('.validation-grid>div'),waiting=[];
- var SECONDS=4.5;
+ var SECONDS=2.25;
  function turn(c,i){
   if(document.hidden){if(waiting.indexOf(c)<0)waiting.push(c);return;}
   if(c.turning)return;c.turning=true;
-  var start=performance.now()+(i||0)*200;
+  var start=performance.now()+(i||0)*200,from=c.classList.contains('coin-back')?180:0;
   requestAnimationFrame(function step(now){
-   var x=Math.min(1,Math.max(0,(now-start)/(SECONDS*1000))),a=360*x*x*(3-2*x),back=a>90&&a<270;
+   var x=Math.min(1,Math.max(0,(now-start)/(SECONDS*1000))),a=from+180*x*x*(3-2*x),back=a>90&&a<270;
    c.style.transform=x<1?'perspective(1000px) rotateY('+(back?a-180:a)+'deg)':'';
    c.classList.toggle('coin-back',back);
    if(x<1)requestAnimationFrame(step);else c.turning=false;
@@ -753,7 +753,7 @@
   if(!e.isIntersecting)return;
   view.unobserve(e.target);turn(e.target,[].indexOf.call(coins,e.target));
  });},{threshold:.6});
- coins.forEach(function(c){view.observe(c);});
+ coins.forEach(function(c){c.classList.add('coin-back');view.observe(c);});
 })();
 </script>
 <script defer src="assets/research-banner/banner.js"></script>
