@@ -102,7 +102,7 @@
     patch('test', meas); patch('retest', meas);
     root.querySelectorAll('.rb-pair i').forEach(function (n) { n.style.opacity = .25 + .75 * meas; });
     plot(end < 1 ? rep * end : rep);
-    var on = u < 6 ? 0 : u < 12 ? 1 : 2; steps.forEach(function (li, i) { li.classList.toggle('on', still || i === on); });
+    var on = u < 6 ? 0 : u < 12 ? 1 : 2; steps.forEach(function (li, i) { li.classList.toggle('on', !still && i === on); });
   }
   function tick(now) {
     raf = 0; if (!playing || !visible) return;
