@@ -524,6 +524,9 @@
     #zobaer-site #research .validation-grid div:nth-child(2){background:#f2eff9;border-color:#d8cfea}
     #zobaer-site #research .validation-grid strong{display:block;color:#004a91;font-size:1.1rem;line-height:1.3;margin-bottom:10px}
     #zobaer-site #research .validation-grid p{font-size:1rem;line-height:1.5;color:#111;margin:0}
+    /* Coin turn: one slow turn, then rest. The script near the end of the page sets the angle; the back has the same text in a deeper shade. */
+    #zobaer-site #research .validation-grid .coin-back{background:#cfe3f5;border-color:#a5c6e3}
+    #zobaer-site #research .validation-grid .coin-back:nth-child(2){background:#dfd6f0;border-color:#c4b6e0}
     #zobaer-site #research .validation-bridge{grid-column:1/-1;font-size:1.04rem;line-height:1.65;color:#111;margin:0}
     @media(max-width:900px){#zobaer-site #research .validation-panel{grid-template-columns:1fr;gap:24px}#zobaer-site #research .validation-grid{max-width:620px;width:100%;margin:auto}}
     @media(max-width:550px){#zobaer-site #research .validation-grid{grid-template-columns:1fr;gap:16px}#zobaer-site #research .validation-grid div{width:min(100%,290px)}}
@@ -568,7 +571,8 @@
     @media(min-width:1381px){#zobaer-site .site-nav{gap:clamp(11px,1.2vw,19px)}#zobaer-site .header-inner{gap:18px}}
     @media(max-width:1380px){#zobaer-site .header-inner{flex-wrap:wrap;padding-block:10px;min-height:64px}#zobaer-site .has-js .menu-toggle{display:inline-flex;gap:10px;font-size:.8rem}#zobaer-site .site-nav{width:100%;flex-wrap:wrap;gap:15px 24px;padding-top:12px}#zobaer-site .has-js .site-nav{display:none}#zobaer-site .has-js .site-nav.is-open{display:flex}}
 </style>
-<link href="https://zobaerislam.com/research.html" rel="canonical"/></head>
+<link href="https://zobaerislam.com/research.html" rel="canonical"/><link href="assets/research-banner/banner.css" rel="stylesheet"/>
+</head>
 <body>
 <div id="zobaer-site">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -585,8 +589,19 @@
 
 <section aria-labelledby="research-title" class="page-view section research-section" data-view="research" id="research">
 <div class="wrap"><nav aria-label="Research sections" class="view-subnav"><a aria-current="page" href="research.html">Research overview</a><a href="projects.html">Projects &amp; earlier work <span aria-hidden="true">→</span></a></nav>
+<section aria-label="Research directions" class="rb" data-src="assets/research-banner/">
+<div class="rb-in">
+<div class="rb-text"><p class="rb-title">AI-guided measurement of prostate cancer on PSMA-PET</p>
+<ul class="rb-steps"><li class="on"><b>AI lesion segmentation</b><span>Outlining PSMA-avid lesions across the whole body</span></li><li><b>Quantitative and radiomic features</b><span>Measuring the uptake, volume, and texture of each lesion</span></li><li><b>Test–retest repeatability</b><span>Checking how closely measurements agree on a repeat scan</span></li></ul>
+<p class="rb-note">PSMA-PET scans of one study participant. AI outlines (nnU-Net) are shown where they overlap a reader’s annotations.</p></div>
+<div class="rb-bodies"><figure class="rb-body"><canvas aria-label="Rotating whole-body PSMA-PET projection of the test scan with AI lesion outlines" data-body="test" role="img"></canvas><figcaption>Test scan</figcaption></figure><figure class="rb-body"><canvas aria-label="Rotating whole-body PSMA-PET projection of the retest scan with AI lesion outlines" data-body="retest" role="img"></canvas><figcaption>Retest scan</figcaption></figure></div>
+<div class="rb-panels"><div><p class="rb-h">One lesion, measured twice</p><div class="rb-pair"><span></span><canvas aria-hidden="true" data-patch="test"></canvas><canvas aria-hidden="true" data-patch="retest"></canvas><span></span><span class="rb-c">Test</span><span class="rb-c">Retest</span><span>SUV<sub>max</sub></span><i>17.9</i><i>17.6</i><span>SUV<sub>mean</sub></span><i>10.8</i><i>10.4</i><span>Volume (mL)</span><i>9.2</i><i>8.5</i></div></div>
+<div><p class="rb-h">SUV<sub>mean</sub> of 54 matched lesions</p><canvas aria-label="Scatter plot of test against retest SUVmean for 54 matched lesions, with the line of equality" class="rb-plot" role="img"></canvas></div></div>
+</div>
+<button class="rb-toggle" type="button"><svg aria-hidden="true" class="s" viewBox="0 0 14 14"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg aria-hidden="true" class="p" viewBox="0 0 14 14"><path d="M3 1l10 6-10 6z"/></svg></button>
+</section>
 <div class="section-heading">
-<div class="research-intro-title"><p class="eyebrow">Research focus</p><h1 class="page-title" id="research-title">Quantitative PSMA-PET imaging for prostate cancer</h1></div>
+<div class="research-intro-title"><h1 class="page-title" id="research-title">Quantitative PSMA-PET imaging for prostate cancer</h1></div>
 <figure class="research-illustration"><img alt="Conceptual AI-generated illustration of a clinician reviewing simulated PET images, segmentation outlines, and quantitative plots" src="assets/psma-pet-bright-monitors.png"/></figure>
 <div class="research-context"><p>PSMA-PET is changing the clinical landscape of prostate cancer, from initial staging of high-risk disease to evaluation of biochemical recurrence and selection for PSMA-targeted theranostic treatment.</p><p>My research explores how quantitative imaging and artificial intelligence can help turn PSMA-PET scans into meaningful, reliable measurements of prostate cancer. I study imaging features with potential clinical value, the tools used to extract them, and how consistently they can be measured.</p><p>PSMA uptake can vary across lesions and patients, and benign uptake can complicate interpretation. Quantitative analysis adds measurable information to visual assessment; AI can help identify and delineate lesions at scale, subject to clinical review and validation.</p></div>
 </div>
@@ -716,5 +731,31 @@
   function setMenu(open){button.setAttribute('aria-expanded',String(open));button.innerHTML=open?'Close <span aria-hidden="true">−</span>':'Menu <span aria-hidden="true">+</span>';nav.classList.toggle('is-open',open);}
   button.addEventListener('click',function(){setMenu(button.getAttribute('aria-expanded')!=='true');});
   root.addEventListener('keydown',function(e){if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setMenu(false);button.focus();}});
-})();</script><img src="https://mapmyvisitors.com/map.png?d=N-Klt2g4LmE7zo00Mf31n_vneCyA0GXtL2T-h0-Tt98&amp;cl=ffffff" alt="" aria-hidden="true" width="1" height="1" style="position:absolute;left:-9999px;width:1px;height:1px"/></body>
+})();</script><img src="https://mapmyvisitors.com/map.png?d=N-Klt2g4LmE7zo00Mf31n_vneCyA0GXtL2T-h0-Tt98&amp;cl=ffffff" alt="" aria-hidden="true" width="1" height="1" style="position:absolute;left:-9999px;width:1px;height:1px"/><script>
+(function(){
+ var coins=document.querySelectorAll('.validation-grid>div'),waiting=[];
+ var SECONDS=4.5;
+ function turn(c,i){
+  if(document.hidden){if(waiting.indexOf(c)<0)waiting.push(c);return;}
+  if(c.turning)return;c.turning=true;
+  var start=performance.now()+(i||0)*200;
+  requestAnimationFrame(function step(now){
+   var x=Math.min(1,Math.max(0,(now-start)/(SECONDS*1000))),a=360*x*x*(3-2*x),back=a>90&&a<270;
+   c.style.transform=x<1?'perspective(1000px) rotateY('+(back?a-180:a)+'deg)':'';
+   c.classList.toggle('coin-back',back);
+   if(x<1)requestAnimationFrame(step);else c.turning=false;
+  });
+ }
+ coins.forEach(function(c){c.addEventListener('click',function(){turn(c);});});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)waiting.splice(0).forEach(function(c){turn(c);});});
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var view=new IntersectionObserver(function(entries){entries.forEach(function(e){
+  if(!e.isIntersecting)e.target.turned=false;
+  else if(e.intersectionRatio>=.6&&!e.target.turned){e.target.turned=true;turn(e.target,[].indexOf.call(coins,e.target));}
+ });},{threshold:[0,.6]});
+ coins.forEach(function(c){view.observe(c);});
+})();
+</script>
+<script defer src="assets/research-banner/banner.js"></script>
+</body>
 </html>

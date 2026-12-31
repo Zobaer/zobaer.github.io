@@ -1,0 +1,42 @@
+/* Research page banner: rotating PSMA-PET scans with AI outlines and test-retest measurements */
+.rb{--rb-bg:#04203f;--rb-text:#fff;--rb-soft:#c3d6ea;--rb-line:#ff8a5c;position:relative;background:var(--rb-bg);color:var(--rb-text);overflow:hidden;border-radius:12px;margin-bottom:34px}
+.rb *{box-sizing:border-box}
+.rb .rb-in{display:grid;grid-template-columns:minmax(0,1fr) auto 292px;gap:32px;align-items:center;padding:20px 36px 16px 28px}
+#zobaer-site .rb .rb-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.85rem,2.75vw,2.6rem);line-height:1.14;letter-spacing:-.03em;font-weight:400;color:#fff;margin:0 0 22px;text-wrap:balance}
+#zobaer-site .rb .rb-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#zobaer-site .rb .rb-steps li{position:relative;padding:0 0 0 20px;margin:0;color:var(--rb-soft);transition:color .5s}
+#zobaer-site .rb .rb-steps li::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;background:#2b5a8c;transition:background .5s}
+#zobaer-site .rb .rb-steps li.on::before{background:var(--rb-line)}
+#zobaer-site .rb .rb-steps b{display:block;font-size:1.06rem;line-height:1.35;font-weight:600;color:inherit}
+#zobaer-site .rb .rb-steps li.on b{color:#fff}
+#zobaer-site .rb .rb-steps span{display:block;font-size:.92rem;line-height:1.45}
+#zobaer-site .rb .rb-note{font-size:.8rem;line-height:1.45;color:#a9c1da;margin:20px 0 0;max-width:62ch}
+.rb .rb-bodies{display:flex;gap:6px}
+.rb figure{margin:0}
+.rb .rb-body{width:218px}
+.rb .rb-body canvas{display:block;width:100%;height:auto;aspect-ratio:190/334;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 88%,transparent)}
+#zobaer-site .rb figcaption,#zobaer-site .rb .rb-h{font-size:.9rem;line-height:1.35;color:#fff;font-weight:550;margin:0}
+#zobaer-site .rb .rb-body figcaption{text-align:center;color:var(--rb-soft)}
+.rb .rb-panels{display:grid;gap:18px}
+.rb .rb-pair{display:grid;grid-template-columns:auto 84px 84px;gap:5px 12px;align-items:center;margin-top:8px;font-size:.86rem;line-height:1.35;color:var(--rb-soft);font-variant-numeric:tabular-nums}
+.rb .rb-pair canvas{width:84px;height:84px;display:block;border-radius:3px}
+.rb .rb-pair i{font-style:normal;color:#fff;text-align:center;font-weight:600}
+.rb .rb-pair .rb-c{text-align:center}
+.rb .rb-plot{display:block;width:100%;height:172px;margin-top:6px}
+.rb .rb-toggle{position:absolute;right:14px;bottom:12px;width:36px;height:36px;border:1px solid #4a77a5;border-radius:50%;background:#0b2f57;color:#fff;padding:0;cursor:pointer;display:grid;place-items:center}
+.rb .rb-toggle:hover{background:#14447a}
+#zobaer-site .rb .rb-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
+.rb .rb-toggle svg{width:14px;height:14px;fill:currentColor}
+.rb .rb-toggle .p{display:none}.rb.paused .rb-toggle .p{display:block}.rb.paused .rb-toggle .s{display:none}
+@media(max-width:1380px){.rb .rb-in{gap:24px;grid-template-columns:minmax(0,1fr) auto 280px}.rb .rb-body{width:178px}}
+/* Narrower windows: shrink the parts so that everything stays on one row down to 701px */
+@media(max-width:1180px){.rb .rb-in{gap:18px;grid-template-columns:minmax(0,1fr) auto 236px;padding:18px 24px 16px 22px}.rb .rb-body{width:clamp(126px,15.2vw,178px)}.rb .rb-bodies{gap:2px}
+#zobaer-site .rb .rb-title{font-size:clamp(1.42rem,2.6vw,1.85rem);margin-bottom:16px}#zobaer-site .rb .rb-steps{gap:11px}#zobaer-site .rb .rb-steps li{padding-left:15px}#zobaer-site .rb .rb-steps b{font-size:.98rem}#zobaer-site .rb .rb-steps span{font-size:.84rem;line-height:1.4}#zobaer-site .rb .rb-note{font-size:.76rem;margin-top:14px}
+.rb .rb-pair{grid-template-columns:auto 66px 66px;gap:4px 10px;font-size:.82rem}.rb .rb-pair canvas{width:66px;height:66px}.rb .rb-panels{gap:14px}.rb .rb-plot{height:156px}}
+@media(max-width:900px){.rb .rb-in{grid-template-columns:minmax(0,1fr) auto 218px;grid-template-rows:1fr 1.5fr auto;gap:12px 16px;padding:16px 18px 14px}.rb .rb-text{display:contents}.rb .rb-bodies,.rb .rb-panels{grid-row:1/3}.rb .rb-bodies{grid-column:2}.rb .rb-panels{grid-column:3}.rb .rb-body{width:clamp(106px,15vw,134px)}
+#zobaer-site .rb .rb-title{align-self:end;margin:0;font-size:clamp(1.3rem,2.9vw,1.5rem)}#zobaer-site .rb .rb-steps{align-self:start;grid-row:2;padding-top:4px}#zobaer-site .rb .rb-h{font-size:.8rem}#zobaer-site .rb .rb-steps span{display:none}#zobaer-site .rb .rb-note{grid-column:1/-1;grid-row:3;max-width:none;margin:0;padding-right:44px}
+.rb .rb-pair{grid-template-columns:auto 58px 58px}.rb .rb-pair canvas{width:58px;height:58px}.rb .rb-plot{height:146px}}
+@media(max-width:700px){.rb{margin-bottom:24px}.rb .rb-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;padding:20px 18px 18px}.rb .rb-text{display:block}.rb .rb-bodies,.rb .rb-panels{grid-column:auto;grid-row:auto}.rb .rb-panels{grid-template-columns:1fr 1fr;gap:28px}.rb .rb-bodies{justify-content:center}.rb .rb-body{width:min(168px,48%)}
+#zobaer-site .rb .rb-title{font-size:1.75rem;margin-bottom:16px}#zobaer-site .rb .rb-h{font-size:.9rem}#zobaer-site .rb .rb-steps{gap:9px}#zobaer-site .rb .rb-steps span{display:none}#zobaer-site .rb .rb-steps b{font-size:1rem}#zobaer-site .rb .rb-note{margin-top:14px;padding-right:0;font-size:.8rem}}
+@media(max-width:620px){.rb .rb-pair{font-size:.86rem}.rb .rb-pair canvas{width:84px;height:84px}.rb .rb-panels>div:last-child{display:none}.rb .rb-panels{grid-template-columns:minmax(0,1fr);padding-right:0;gap:18px}.rb .rb-pair{grid-template-columns:auto 1fr 1fr;padding-right:34px}.rb .rb-pair canvas{margin-inline:auto}}
+@media print{.rb{display:none}}
