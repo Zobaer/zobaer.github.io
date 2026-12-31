@@ -524,7 +524,7 @@
     #zobaer-site #research .validation-grid div:nth-child(2){background:#f2eff9;border-color:#d8cfea}
     #zobaer-site #research .validation-grid strong{display:block;color:#004a91;font-size:1.1rem;line-height:1.3;margin-bottom:10px}
     #zobaer-site #research .validation-grid p{font-size:1rem;line-height:1.5;color:#111;margin:0}
-    /* Coin turn: one slow turn, then rest. The script near the end of the page sets the angle; the back has the same text in a deeper shade. */
+    /* Coin turn: one slow turn the first time a circle is seen, then only on click. The script near the end of the page sets the angle; the back has the same text in a deeper shade. */
     #zobaer-site #research .validation-grid .coin-back{background:#cfe3f5;border-color:#a5c6e3}
     #zobaer-site #research .validation-grid .coin-back:nth-child(2){background:#dfd6f0;border-color:#c4b6e0}
     #zobaer-site #research .validation-bridge{grid-column:1/-1;font-size:1.04rem;line-height:1.65;color:#111;margin:0}
@@ -750,9 +750,9 @@
  document.addEventListener('visibilitychange',function(){if(!document.hidden)waiting.splice(0).forEach(function(c){turn(c);});});
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var view=new IntersectionObserver(function(entries){entries.forEach(function(e){
-  if(!e.isIntersecting)e.target.turned=false;
-  else if(e.intersectionRatio>=.6&&!e.target.turned){e.target.turned=true;turn(e.target,[].indexOf.call(coins,e.target));}
- });},{threshold:[0,.6]});
+  if(!e.isIntersecting)return;
+  view.unobserve(e.target);turn(e.target,[].indexOf.call(coins,e.target));
+ });},{threshold:.6});
  coins.forEach(function(c){view.observe(c);});
 })();
 </script>
